@@ -27,7 +27,7 @@ jobs:
 
       - name: Build wasm
         working-directory: ./web
-        run: wasm-pack build --target web
+        run: wasm-pack build --target web -- --ignore-workspace
 
       - uses: actions/configure-pages@v5
 
