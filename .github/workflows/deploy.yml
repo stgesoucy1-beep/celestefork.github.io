@@ -1,6 +1,6 @@
 name: Deploy Rustic Mountain to GitHub Pages
 
-on: push: branches: [ main ] workflow_dispatch:
+'on': push: branches: - main workflow_dispatch:
 
 permissions: contents: read pages: write id-token: write
 
@@ -16,13 +16,12 @@ jobs: build-and-deploy: runs-on: ubuntu-latest steps: - uses: actions/checkout@v
       version: 'latest'
 
   - name: Update wasm-bindgen
-    run: |
-      cd web
-      cargo update -p wasm-bindgen
+    working-directory: web
+    run: cargo update -p wasm-bindgen
 
   - name: Build WASM
+    working-directory: web
     run: |
-      cd web
       wasm-pack build --target web
       touch .nojekyll
 
