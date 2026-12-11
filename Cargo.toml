@@ -1,4 +1,8 @@
-[workspace]
+[package]
+name = "rustic-mountain"
+version = "0.1.0"
+edition = "2021"
+
 members = ["core", "standalone", "web","tuileste","librustic"]
 
 [dependencies]
