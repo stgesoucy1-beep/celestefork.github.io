@@ -27,9 +27,7 @@ jobs:
 
       - name: Build wasm
         working-directory: ./web
-        run: |
-          mv ../Cargo.toml ../Cargo.toml.bak
-          wasm-pack build --target web
+        run: wasm-pack build --target web
 
       - uses: actions/configure-pages@v5
 
